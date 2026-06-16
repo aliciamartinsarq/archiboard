@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Archboard — Referências e Moodboards para Arquitetos</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- GOOGLE ADSENSE (substituir ca-pub-XXXXXXXX pela sua chave) -->
+  <!-- <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXX" crossorigin="anonymous"></script> -->
+
+  <!-- NAV -->
+  <nav class="nav">
+    <a href="#" class="nav-logo">
+      <span class="logo-mark">A</span>
+      <span class="logo-text">Archboard</span>
+    </a>
+    <div class="nav-links">
+      <a href="#feed" class="nav-link">Explorar</a>
+      <a href="#moodboard" class="nav-link">Moodboards</a>
+      <a href="#planos" class="nav-link">Planos</a>
+    </div>
+    <div class="nav-actions">
+      <button class="btn-ghost">Entrar</button>
+      <button class="btn-primary" onclick="document.getElementById('modal-signup').classList.add('open')">Criar conta</button>
+    </div>
+    <button class="nav-hamburger" onclick="toggleMobileMenu()">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <!-- MOBILE MENU -->
+  <div class="mobile-menu" id="mobile-menu">
+    <a href="#feed" onclick="toggleMobileMenu()">Explorar</a>
+    <a href="#moodboard" onclick="toggleMobileMenu()">Moodboards</a>
+    <a href="#planos" onclick="toggleMobileMenu()">Planos</a>
+    <button class="btn-primary" onclick="document.getElementById('modal-signup').classList.add('open');toggleMobileMenu()">Criar conta grátis</button>
+  </div>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-inner">
+      <div class="hero-text">
+        <span class="hero-eyebrow">Para arquitetos e designers de interiores</span>
+        <h1 class="hero-title">Referências que<br /><em>inspiram projetos</em><br />reais.</h1>
+        <p class="hero-sub">Explore um acervo curado, monte moodboards profissionais e apresente conceitos para clientes — tudo em um só lugar.</p>
+        <div class="hero-cta">
+          <button class="btn-primary btn-lg" onclick="document.getElementById('modal-signup').classList.add('open')">Começar grátis</button>
+          <a href="#feed" class="btn-ghost btn-lg">Ver referências →</a>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div class="hero-mosaic">
+          <div class="mosaic-cell mc-1"><span class="cell-label">Sala minimalista</span></div>
+          <div class="mosaic-cell mc-2"><span class="cell-label">Concreto + madeira</span></div>
+          <div class="mosaic-cell mc-3"><span class="cell-label">Japandi</span></div>
+          <div class="mosaic-cell mc-4"><span class="cell-label">Paleta natural</span></div>
+          <div class="mosaic-cell mc-5"><span class="cell-label">Biofílico</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- AD SLOT — TOP BANNER -->
+  <div class="ad-slot ad-top-banner" id="ad-top-banner">
+    <!-- Espaço reservado para Google AdSense 728x90 -->
+    <!-- <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-XXXXXXXX" data-ad-slot="XXXXXXXXXX" data-ad-format="auto" data-full-width-responsive="true"></ins> -->
+    <!-- <script>(adsbygoogle = window.adsbygoogle || []).push({});</script> -->
+  </div>
+
+  <!-- FEED DE REFERÊNCIAS -->
+  <section class="section" id="feed">
+    <div class="section-header">
+      <h2 class="section-title">Explorar referências</h2>
+      <p class="section-sub">Filtre por estilo, ambiente ou material</p>
+    </div>
+
+    <div class="filter-bar">
+      <button class="filter-tag active" onclick="filterFeed(this, 'todos')">Todos</button>
+      <button class="filter-tag" onclick="filterFeed(this, 'minimalismo')">Minimalismo</button>
+      <button class="filter-tag" onclick="filterFeed(this, 'japandi')">Japandi</button>
+      <button class="filter-tag" onclick="filterFeed(this, 'brutalismo')">Brutalismo</button>
+      <button class="filter-tag" onclick="filterFeed(this, 'biofilico')">Biofílico</button>
+      <button class="filter-tag" onclick="filterFeed(this, 'art-deco')">Art Déco</button>
+      <button class="filter-tag" onclick="filterFeed(this, 'escandinavo')">Escandinavo</button>
+    </div>
+
+    <div class="feed-wrapper">
+      <div class="masonry-grid" id="masonry-grid">
+        <!-- cards gerados por JS -->
+      </div>
+
+      <!-- AD SLOT — SIDEBAR -->
+      <aside class="feed-sidebar">
+        <div class="ad-slot ad-sidebar" id="ad-sidebar">
+          <!-- Google AdSense 300x250 -->
+          <!-- <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-XXXXXXXX" data-ad-slot="XXXXXXXXXX" data-ad-format="auto"></ins> -->
+          <!-- <script>(adsbygoogle = window.adsbygoogle || []).push({});</script> -->
+          <span class="ad-placeholder-label">Espaço publicitário</span>
+        </div>
+
+        <div class="sidebar-card">
+          <h3 class="sidebar-card-title">Estilos em alta</h3>
+          <ul class="trending-list">
+            <li><span class="trending-num">01</span> Japandi</li>
+            <li><span class="trending-num">02</span> Biofílico</li>
+            <li><span class="trending-num">03</span> Wabi-Sabi</li>
+            <li><span class="trending-num">04</span> Brutalismo suave</li>
+            <li><span class="trending-num">05</span> Mediterrâneo</li>
+          </ul>
+        </div>
+
+        <div class="sidebar-card sidebar-cta">
+          <p>Salve referências ilimitadas e monte moodboards profissionais.</p>
+          <button class="btn-primary" style="width:100%;margin-top:12px;" onclick="document.getElementById('modal-signup').classList.add('open')">Criar conta grátis</button>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- MOODBOARD EDITOR -->
+  <section class="section section-dark" id="moodboard">
+    <div class="section-header">
+      <h2 class="section-title" style="color:var(--c-cream)">Editor de moodboard</h2>
+      <p class="section-sub" style="color:var(--c-cream-muted)">Monte, organize e exporte para apresentar ao cliente</p>
+    </div>
+
+    <div class="editor-layout">
+      <div class="editor-panel">
+        <div class="editor-toolbar">
+          <input type="text" class="board-title-input" id="board-title" value="Residência Almeida — Sala de Estar" />
+          <div class="toolbar-actions">
+            <button class="tool-btn" onclick="clearBoard()" title="Limpar canvas">🗑</button>
+            <button class="tool-btn" onclick="exportBoard()" title="Exportar PNG">↓ Exportar</button>
+          </div>
+        </div>
+
+        <div class="canvas-area" id="canvas-area">
+          <div class="canvas-empty" id="canvas-empty">
+            <span>Arraste cards aqui para montar seu moodboard</span>
+          </div>
+        </div>
+
+        <div class="palette-strip" id="palette-strip">
+          <span class="palette-label">Paleta extraída:</span>
+          <div class="palette-dots" id="palette-dots"></div>
+        </div>
+      </div>
+
+      <div class="editor-library">
+        <p class="library-label">Suas referências salvas</p>
+        <div class="library-grid" id="library-grid">
+          <!-- cards de biblioteca gerados por JS -->
+        </div>
+      </div>
+    </div>
+
+    <!-- AD SLOT — ABAIXO DO EDITOR -->
+    <div class="ad-slot ad-editor-bottom" id="ad-editor-bottom" style="margin-top:2rem;">
+      <!-- Google AdSense in-content -->
+      <!-- <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-XXXXXXXX" data-ad-slot="XXXXXXXXXX" data-ad-format="auto" data-full-width-responsive="true"></ins> -->
+      <!-- <script>(adsbygoogle = window.adsbygoogle || []).push({});</script> -->
+    </div>
+  </section>
+
+  <!-- DIFERENCIAIS -->
+  <section class="section section-features">
+    <div class="section-header">
+      <h2 class="section-title">Feito para quem projeta</h2>
+      <p class="section-sub">Não é o Pinterest. É uma ferramenta de trabalho.</p>
+    </div>
+    <div class="features-grid">
+      <div class="feature-card">
+        <div class="feature-icon">🎨</div>
+        <h3>Paleta inteligente</h3>
+        <p>Extrai automaticamente as cores dominantes de qualquer imagem salva e gera harmonias complementares.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🏗</div>
+        <h3>Tags profissionais</h3>
+        <p>Estilo arquitetônico, tipo de ambiente, material, faixa de preço e muito mais — não apenas "sala bonita".</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🤝</div>
+        <h3>Colaboração com clientes</h3>
+        <p>Compartilhe moodboards com clientes. Eles comentam e aprovam diretamente, sem precisar criar conta.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🏪</div>
+        <h3>Links de fornecedores</h3>
+        <p>Cada referência pode ter produtos linkados com preço e contato do fornecedor.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">📄</div>
+        <h3>Exportação profissional</h3>
+        <p>Gere apresentações com capa, paleta, materiais e conceito — prontas para enviar ao cliente.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🔍</div>
+        <h3>Busca especializada</h3>
+        <p>Encontre referências por bioma, clima, metragem estimada, época ou corrente estética.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- PLANOS -->
+  <section class="section section-plans" id="planos">
+    <div class="section-header">
+      <h2 class="section-title">Planos</h2>
+      <p class="section-sub">Comece grátis, cresça conforme o estúdio</p>
+    </div>
+    <div class="plans-grid">
+      <div class="plan-card">
+        <div class="plan-name">Free</div>
+        <div class="plan-price">R$0<span>/mês</span></div>
+        <ul class="plan-feats">
+          <li>✓ 5 moodboards</li>
+          <li>✓ Feed de referências</li>
+          <li>✓ Exportação básica</li>
+          <li class="plan-feat-off">✗ Colaboração com clientes</li>
+          <li class="plan-feat-off">✗ Links de fornecedores</li>
+        </ul>
+        <button class="btn-ghost plan-btn" onclick="document.getElementById('modal-signup').classList.add('open')">Começar grátis</button>
+      </div>
+      <div class="plan-card plan-featured">
+        <div class="plan-badge">Mais popular</div>
+        <div class="plan-name">Pro</div>
+        <div class="plan-price">R$49<span>/mês</span></div>
+        <ul class="plan-feats">
+          <li>✓ Moodboards ilimitados</li>
+          <li>✓ Colaboração com clientes</li>
+          <li>✓ Links de fornecedores</li>
+          <li>✓ Exportação em PDF polido</li>
+          <li>✓ Paleta inteligente</li>
+        </ul>
+        <button class="btn-primary plan-btn" onclick="document.getElementById('modal-signup').classList.add('open')">Assinar Pro</button>
+      </div>
+      <div class="plan-card">
+        <div class="plan-name">Studio</div>
+        <div class="plan-price">R$149<span>/mês</span></div>
+        <ul class="plan-feats">
+          <li>✓ Tudo do Pro</li>
+          <li>✓ Múltiplos usuários</li>
+          <li>✓ Marca própria (white-label)</li>
+          <li>✓ API de integração</li>
+          <li>✓ Suporte prioritário</li>
+        </ul>
+        <button class="btn-ghost plan-btn" onclick="document.getElementById('modal-signup').classList.add('open')">Para escritórios</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- AD SLOT — RODAPÉ -->
+  <div class="ad-slot ad-footer-banner" id="ad-footer-banner">
+    <!-- Google AdSense 728x90 rodapé -->
+    <!-- <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-XXXXXXXX" data-ad-slot="XXXXXXXXXX" data-ad-format="auto" data-full-width-responsive="true"></ins> -->
+    <!-- <script>(adsbygoogle = window.adsbygoogle || []).push({});</script> -->
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-logo">
+        <span class="logo-mark">A</span>
+        <span class="logo-text">Archboard</span>
+      </div>
+      <div class="footer-links">
+        <a href="#">Sobre</a>
+        <a href="#">Blog</a>
+        <a href="#">Privacidade</a>
+        <a href="#">Termos</a>
+        <a href="#">Contato</a>
+      </div>
+      <p class="footer-copy">© 2025 Archboard. Feito para quem projeta.</p>
+    </div>
+  </footer>
+
+  <!-- MODAL SIGNUP -->
+  <div class="modal-overlay" id="modal-signup" onclick="closeModal(event)">
+    <div class="modal">
+      <button class="modal-close" onclick="document.getElementById('modal-signup').classList.remove('open')">✕</button>
+      <div class="modal-logo"><span class="logo-mark">A</span></div>
+      <h2 class="modal-title">Crie sua conta</h2>
+      <p class="modal-sub">Grátis para começar. Sem cartão de crédito.</p>
+      <div class="form-group">
+        <label>Nome completo</label>
+        <input type="text" placeholder="Seu nome" />
+      </div>
+      <div class="form-group">
+        <label>E-mail profissional</label>
+        <input type="email" placeholder="voce@escritorio.com" />
+      </div>
+      <div class="form-group">
+        <label>Senha</label>
+        <input type="password" placeholder="Mínimo 8 caracteres" />
+      </div>
+      <button class="btn-primary" style="width:100%;margin-top:8px;" onclick="document.getElementById('modal-signup').classList.remove('open')">Criar conta grátis</button>
+      <p class="modal-login">Já tem conta? <a href="#">Entrar</a></p>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
